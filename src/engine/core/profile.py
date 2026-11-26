@@ -65,6 +65,7 @@ REVIEW_COLUMNS = [
     "reason",
     "evidence",
     "decision_key",
+    "question",
     "decision",
 ]
 NO_FIELD = ("none", "-", "no field", "ignore")
@@ -88,6 +89,89 @@ class ReviewItem:
     def item_id(self) -> str:
         raw = f"{self.decision_type}|{self.decision_key}|{self.column}"
         return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10]
+
+
+def _where(it: ReviewItem) -> str:
+    place = f"'{it.file}'" if it.file else "your files"
+    if it.sheet:
+        place += f", sheet '{it.sheet}'"
+    if it.sheets > 1:
+        others = it.sheets - 1
+        place += f" (and {others} more sheet{'s' if others > 1 else ''} laid out the same way)"
+    return place
+
+
+def _after(text: str, marker: str) -> str:
+    return text.split(marker, 1)[1].strip() if marker in text else ""
+
+
+def question_text(it: ReviewItem) -> str:
+    """The review question in one plain sentence or two, ending with what to type."""
+    where, guess, t = _where(it), it.proposed, it.decision_type
+    if t == "kind":
+        options = it.reason.removeprefix("yes, or ")
+        if guess:
+            return (
+                f"What kind of records are in {where}? I think they are '{guess}' records. "
+                f"Type yes if that's right, or {options}."
+            )
+        return f"What kind of records are in {where}? I can't tell. Type {options}."
+    if t == "column":
+        n = "" if it.column is None else f" {it.column + 1}"
+        heading = f"is headed '{it.subject}'" if it.subject.strip() else "has no heading"
+        start = f"Column{n} of {where} {heading}."
+        if guess:
+            ask = (
+                f" I think it holds '{guess}'. Type yes if that's right, the right field name "
+                "(see the guide), or none if it should be ignored."
+            )
+        else:
+            ask = (
+                " I don't know what it holds. Type a field name (see the guide), "
+                "or none if it should be ignored."
+            )
+        return start + ask + " Every column of this sheet needs an answer, even the ones I'm sure of."
+    if t == "header_row":
+        label, _, cells = it.subject.partition(": ")
+        return f"In {where}, {label} reads: {cells}. Is that the row of column headings? Type yes or no."
+    if t == "date_order":
+        start = (
+            f"The dates in column '{it.subject}' of {where} could be read two ways. Are they day first "
+            "(05/02/2024 = 5 February, type dmy) or month first (05/02/2024 = May 2, type mdy)?"
+        )
+        mine = {"dmy": " I think day first.", "mdy": " I think month first."}.get(guess, "")
+        return start + mine
+    if t == "unit_word":
+        rows = it.evidence.split(";")[0].strip()
+        count = f" in {rows}" if rows.endswith("rows") else ""
+        mine = f" The nearest spelling I know is '{guess}' (type yes if it means that)." if guess else ""
+        return (
+            f"{where} uses the {it.subject}{count}, and I don't know that word.{mine} "
+            "Type the unit it really is (piece, pack, carton, box, bottle, ...), or none if it isn't a unit."
+        )
+    if t == "unit_factor":
+        item, _, _ = it.subject.rpartition(" / ")
+        unit = it.reason.rsplit(" ", 1)[-1]
+        ask = (
+            f"How many of the smallest unit (single pieces, tablets, ...) are in one {unit} of "
+            f"'{item or it.subject}' ({where})?"
+        )
+        if guess:
+            mine = f" From the prices I think {guess} ({it.evidence}); type yes if that's right."
+        else:
+            mine = f" I couldn't work it out ({it.evidence})." if it.evidence else ""
+        return ask + mine + " Type a whole number, e.g. 24."
+    if t in ("product_match", "product_code"):
+        name = it.subject if t == "product_code" else f"'{it.subject}'"
+        mine = f" I think it is '{guess}'." if guess else ""
+        others = _after(it.evidence, "candidates:")
+        close = f" Other close names: {others}." if others else ""
+        yes = "yes if that's right, " if guess else ""
+        return (
+            f"Which product is {name} (in {where})?{mine}{close} Type {yes}another product's exact name, "
+            "new if it is a product of its own, or none if it isn't a product."
+        )
+    return f"{it.subject} in {where}: {it.reason}."
 
 
 def ensure_profile(con: duckdb.DuckDBPyConnection) -> None:
@@ -142,6 +226,7 @@ def write_review_file(items: list[ReviewItem], path: Path) -> Path:
         row["item_id"] = it.item_id
         row["confidence"] = round(it.confidence, 4)
         row["column"] = "" if it.column is None else it.column + 1
+        row["question"] = question_text(it)
         row["decision"] = typed.get(it.item_id, "")
         rows.append(row)
     pd.DataFrame(rows, columns=REVIEW_COLUMNS).to_csv(path, index=False, encoding="utf-8-sig")
