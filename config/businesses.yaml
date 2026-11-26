@@ -1,0 +1,15 @@
+# Client businesses the engine pulls from.
+# source is relative to the data folder's sources/ directory (or an absolute path).
+# held_out: true keeps a business out of everyday runs; it is only processed when named with -b
+# (the benchmark businesses, scored in Phase 10, so the engine is never tuned on them).
+businesses:
+  - business_id: shop_dev
+    name: Chidinma Provisions Store
+    type: shop
+    domain: inventory
+    source: dev/Chidinma Provisions
+  - business_id: pharmacy_dev
+    name: Ade-Grace Pharmacy
+    type: pharmacy
+    domain: inventory
+    source: dev/Ade-Grace Pharmacy

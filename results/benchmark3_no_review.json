@@ -1,0 +1,114 @@
+{
+  "scored_at": "2026-11-26T13:20:51+00:00",
+  "engine_commit": "644efa6",
+  "total": {
+    "records": 30650,
+    "recovered": 10572,
+    "to_person": 20077,
+    "wrong": 1
+  },
+  "products": {
+    "shop_benchmark3": {
+      "rows": "54",
+      "rows_matched": "54",
+      "rows_review": "0",
+      "rows_unlisted": "0",
+      "row_precision": "1.0000 (54/54)",
+      "row_recall": "1.0000 (54/54)",
+      "spelling_precision": "1.0000 (38/38)",
+      "spelling_recall": "1.0000 (38/38)",
+      "pair_precision": "1.0000 (11/11)",
+      "pair_recall": "1.0000 (11/11)",
+      "merges": [],
+      "splits": []
+    },
+    "pharmacy_benchmark3": {
+      "rows": "11167",
+      "rows_matched": "10548",
+      "rows_review": "619",
+      "rows_unlisted": "0",
+      "row_precision": "1.0000 (10548/10548)",
+      "row_recall": "0.9446 (10548/11167)",
+      "spelling_precision": "1.0000 (47/47)",
+      "spelling_recall": "0.9792 (47/48)",
+      "pair_precision": "1.0000 (30/30)",
+      "pair_recall": "0.9091 (30/33)",
+      "merges": [],
+      "splits": [
+        "Artemether/Lumefantrine 80/480mg: 480mg Artemether/Lumefantrine 80/, Artemether/Lumefantrine 80/480mg"
+      ]
+    }
+  },
+  "gold": {},
+  "businesses": [
+    {
+      "business_id": "shop_benchmark3",
+      "records": 18591,
+      "recovered": 25,
+      "to_person": 18566,
+      "wrong_loaded": 0,
+      "lost": 0,
+      "bad_rows": 211,
+      "bad_caught": 211,
+      "bad_caught_right_reason": 0,
+      "bad_let_in": 0,
+      "bad_dropped": 0,
+      "layout_rows": 680,
+      "layout_skipped": 656,
+      "layout_flagged": 24,
+      "layout_loaded": 0,
+      "loaded_not_in_key": 0,
+      "wrong_fields": {},
+      "to_person_reasons": {
+        "sheet_mapping_unconfirmed": 18537,
+        "unknown_unit": 18,
+        "unit_factor_unconfirmed": 11
+      },
+      "bad_reason_pairs": {
+        "invalid_date -> sheet_mapping_unconfirmed": 49,
+        "unknown_unit -> sheet_mapping_unconfirmed": 47,
+        "unparseable_number -> sheet_mapping_unconfirmed": 39,
+        "missing_quantity -> sheet_mapping_unconfirmed": 39,
+        "unknown_item -> sheet_mapping_unconfirmed": 37
+      },
+      "examples": [],
+      "rows": 19482,
+      "wrong": 0
+    },
+    {
+      "business_id": "pharmacy_benchmark3",
+      "records": 12059,
+      "recovered": 10547,
+      "to_person": 1511,
+      "wrong_loaded": 1,
+      "lost": 0,
+      "bad_rows": 82,
+      "bad_caught": 82,
+      "bad_caught_right_reason": 75,
+      "bad_let_in": 0,
+      "bad_dropped": 0,
+      "layout_rows": 190,
+      "layout_skipped": 190,
+      "layout_flagged": 0,
+      "layout_loaded": 0,
+      "loaded_not_in_key": 0,
+      "wrong_fields": {
+        "product": 1
+      },
+      "to_person_reasons": {
+        "sheet_mapping_unconfirmed": 892,
+        "product_unconfirmed": 619
+      },
+      "bad_reason_pairs": {
+        "unknown_item -> unknown_item": 75,
+        "missing_quantity -> sheet_mapping_unconfirmed": 4,
+        "invalid_date -> sheet_mapping_unconfirmed": 3
+      },
+      "examples": [
+        "Stock Taking/Stock Take Q1 2024.xlsx / Stock Take row 5: loaded with wrong product"
+      ],
+      "rows": 12331,
+      "wrong": 1
+    }
+  ]
+}

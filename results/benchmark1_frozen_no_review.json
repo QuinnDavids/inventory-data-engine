@@ -1,0 +1,201 @@
+{
+  "scored_at": "2026-11-26T11:12:24+00:00",
+  "engine_commit": "95e345c",
+  "total": {
+    "records": 30664,
+    "recovered": 11230,
+    "to_person": 19431,
+    "wrong": 3
+  },
+  "products": {
+    "shop_benchmark": {
+      "rows": "0",
+      "rows_matched": "0",
+      "rows_review": "0",
+      "rows_unlisted": "0",
+      "row_precision": "1.0000 (0/0)",
+      "row_recall": "1.0000 (0/0)",
+      "spelling_precision": "1.0000 (0/0)",
+      "spelling_recall": "1.0000 (0/0)",
+      "pair_precision": "1.0000 (0/0)",
+      "pair_recall": "1.0000 (0/0)",
+      "merges": [],
+      "splits": []
+    },
+    "pharmacy_benchmark": {
+      "rows": "11233",
+      "rows_matched": "11233",
+      "rows_review": "0",
+      "rows_unlisted": "0",
+      "row_precision": "1.0000 (11233/11233)",
+      "row_recall": "1.0000 (11233/11233)",
+      "spelling_precision": "1.0000 (65/65)",
+      "spelling_recall": "1.0000 (65/65)",
+      "pair_precision": "1.0000 (70/70)",
+      "pair_recall": "0.8974 (70/78)",
+      "merges": [],
+      "splits": [
+        "Paracetamol 500mg Tablets: 500mg Paracetamol  Tablets, PARACETAMOL 500MG TABLET",
+        "Vitamin C 100mg Tablets: 100mg Vitamin C  Tablets, VITAMIN C 100MG TABLETS",
+        "Hand Sanitizer 500ml: 500ml Hand Sanitizer, HAND SANITIZER 500ML"
+      ]
+    }
+  },
+  "gold": {
+    "shop_benchmark": {
+      "rows": {
+        "key": 20205,
+        "gold": 0,
+        "differences": 1
+      },
+      "products": {
+        "key": 0,
+        "gold": 0,
+        "differences": 0
+      },
+      "history": {
+        "key": 18666,
+        "gold": 0,
+        "differences": 18666
+      },
+      "on hand": {
+        "key": 27,
+        "gold": 0,
+        "differences": 27
+      },
+      "gaps": {
+        "key": 675,
+        "gold": 0,
+        "differences": 675
+      },
+      "value": {
+        "key": 27,
+        "gold": 0,
+        "differences": 27
+      },
+      "low stock": {
+        "key": 10,
+        "gold": 0,
+        "differences": 10
+      },
+      "near expiry": {
+        "key": 0,
+        "gold": 0,
+        "differences": 0
+      }
+    },
+    "pharmacy_benchmark": {
+      "rows": {
+        "key": 12039,
+        "gold": 11233,
+        "differences": 1
+      },
+      "products": {
+        "key": 24,
+        "gold": 24,
+        "differences": 1
+      },
+      "history": {
+        "key": 11546,
+        "gold": 11110,
+        "differences": 436
+      },
+      "on hand": {
+        "key": 444,
+        "gold": 438,
+        "differences": 352
+      },
+      "gaps": {
+        "key": 347,
+        "gold": 124,
+        "differences": 241
+      },
+      "value": {
+        "key": 444,
+        "gold": 438,
+        "differences": 444
+      },
+      "low stock": {
+        "key": 2,
+        "gold": 21,
+        "differences": 21
+      },
+      "near expiry": {
+        "key": 0,
+        "gold": 1,
+        "differences": 1
+      }
+    }
+  },
+  "businesses": [
+    {
+      "business_id": "shop_benchmark",
+      "records": 18625,
+      "recovered": 0,
+      "to_person": 18625,
+      "wrong_loaded": 0,
+      "lost": 0,
+      "bad_rows": 181,
+      "bad_caught": 181,
+      "bad_caught_right_reason": 0,
+      "bad_let_in": 0,
+      "bad_dropped": 0,
+      "layout_rows": 637,
+      "layout_skipped": 600,
+      "layout_flagged": 37,
+      "layout_loaded": 0,
+      "loaded_not_in_key": 0,
+      "wrong_fields": {},
+      "to_person_reasons": {
+        "sheet_mapping_unconfirmed": 17923,
+        "header_unconfirmed": 702
+      },
+      "bad_reason_pairs": {
+        "invalid_date -> sheet_mapping_unconfirmed": 48,
+        "missing_quantity -> sheet_mapping_unconfirmed": 40,
+        "unknown_unit -> sheet_mapping_unconfirmed": 33,
+        "unparseable_number -> sheet_mapping_unconfirmed": 31,
+        "unknown_item -> sheet_mapping_unconfirmed": 29
+      },
+      "examples": [],
+      "rows": 19443,
+      "wrong": 0
+    },
+    {
+      "business_id": "pharmacy_benchmark",
+      "records": 12039,
+      "recovered": 11230,
+      "to_person": 806,
+      "wrong_loaded": 3,
+      "lost": 0,
+      "bad_rows": 66,
+      "bad_caught": 66,
+      "bad_caught_right_reason": 61,
+      "bad_let_in": 0,
+      "bad_dropped": 0,
+      "layout_rows": 195,
+      "layout_skipped": 195,
+      "layout_flagged": 0,
+      "layout_loaded": 0,
+      "loaded_not_in_key": 0,
+      "wrong_fields": {
+        "product": 3
+      },
+      "to_person_reasons": {
+        "sheet_mapping_unconfirmed": 806
+      },
+      "bad_reason_pairs": {
+        "unknown_item -> unknown_item": 61,
+        "unknown_item -> sheet_mapping_unconfirmed": 4,
+        "invalid_date -> sheet_mapping_unconfirmed": 1
+      },
+      "examples": [
+        "Stock Taking/Stock Take Q4 2024.xlsx / Stock Take row 35: loaded with wrong product",
+        "Stock Taking/Stock Take Q4 2024.xlsx / Stock Take row 39: loaded with wrong product",
+        "Stock Taking/Stock Take Q4 2024.xlsx / Stock Take row 43: loaded with wrong product"
+      ],
+      "rows": 12300,
+      "wrong": 3
+    }
+  ]
+}

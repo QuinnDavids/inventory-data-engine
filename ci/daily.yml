@@ -1,0 +1,60 @@
+name: daily pipeline
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # backup only: GitHub's own schedule does not fire on this account; the Supabase timer starts the run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      USPIRE_DATA_DIR: /tmp/uspire-data
+      USPIRE_OUTPUT_DIR: /tmp/uspire-data/output
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      GCP_PROJECT: ${{ secrets.GCP_PROJECT }}
+      BQ_LOCATION: ${{ secrets.BQ_LOCATION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --extra cloud
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      - name: Raw files and saved review answers down from Supabase
+        run: |
+          uv run engine cloud pull-raw
+          uv run engine cloud load-state
+      - name: Ingest, bronze, silver, validate (fails if any file's rows do not balance)
+        run: uv run engine run
+      - name: Gold on DuckDB
+        run: uv run engine gold
+      - name: Clean tables up to BigQuery, gold built there
+        run: |
+          uv run engine cloud publish
+          uv run engine gold --target bigquery
+      - name: BigQuery gold must equal DuckDB gold
+        run: uv run engine cloud parity
+      - name: Excel reports
+        run: uv run engine report
+      - name: Save review answers
+        run: uv run engine cloud save-state
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports-and-review-files
+          path: |
+            /tmp/uspire-data/output
+            /tmp/uspire-data/review
+          retention-days: 14
+          if-no-files-found: warn

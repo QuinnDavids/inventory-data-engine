@@ -1,0 +1,34 @@
+name: uspire_gold
+version: "0.1.0"
+config-version: 2
+profile: uspire
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+log-path: "logs"
+clean-targets: ["target"]
+
+vars:
+  # Businesses gold is built for. Dev only by default: the held-out benchmark businesses are
+  # only built when named, e.g.  --vars '{business_ids: [shop_benchmark]}'
+  business_ids: ["shop_dev", "pharmacy_dev"]
+  # null = each business's own last record date (reruns give the same answer; wall-clock "today" would not)
+  as_of_date: null
+  low_stock_cover_days: 14
+  sales_window_days: 90
+  expiry_window_days: 90
+
+models:
+  uspire_gold:
+    inventory:
+      staging:
+        +materialized: view
+      gold:
+        +materialized: table
+
+seeds:
+  uspire_gold:
+    +schema: null

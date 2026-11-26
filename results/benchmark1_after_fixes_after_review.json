@@ -1,0 +1,274 @@
+{
+  "scored_at": "2026-11-26T12:30:50+00:00",
+  "engine_commit": "403205f",
+  "total": {
+    "records": 30664,
+    "recovered": 30589,
+    "to_person": 0,
+    "wrong": 75
+  },
+  "products": {
+    "shop_benchmark": {
+      "rows": "18625",
+      "rows_matched": "18625",
+      "rows_review": "0",
+      "rows_unlisted": "0",
+      "row_precision": "1.0000 (18625/18625)",
+      "row_recall": "1.0000 (18625/18625)",
+      "spelling_precision": "1.0000 (362/362)",
+      "spelling_recall": "1.0000 (362/362)",
+      "pair_precision": "1.0000 (2571/2571)",
+      "pair_recall": "0.9885 (2571/2601)",
+      "merges": [],
+      "splits": [
+        "Kings Vegetable Oil 1L: Kings Veg Oil 1L, Kings Vegetable Oil 1L",
+        "Ariel Detergent 900g: Ariel Det 900g, Ariel Detergent 900g"
+      ]
+    },
+    "pharmacy_benchmark": {
+      "rows": "12039",
+      "rows_matched": "12039",
+      "rows_review": "0",
+      "rows_unlisted": "0",
+      "row_precision": "1.0000 (12039/12039)",
+      "row_recall": "1.0000 (12039/12039)",
+      "spelling_precision": "1.0000 (165/165)",
+      "spelling_recall": "1.0000 (165/165)",
+      "pair_precision": "1.0000 (603/603)",
+      "pair_recall": "0.9901 (603/609)",
+      "merges": [],
+      "splits": [
+        "Artemether/Lumefantrine 80/480mg: 480mg Artemether/Lumefantrine 80/, Artemether/Lumefantrine 80/480mg",
+        "Artemether/Lumefantrine 20/120mg: 120mg Artemether/Lumefantrine 20/, Artemether/Lumefantrine 20/120mg"
+      ]
+    }
+  },
+  "gold": {
+    "shop_benchmark": {
+      "rows": {
+        "key": 20205,
+        "gold": 20205,
+        "differences": 0
+      },
+      "products": {
+        "key": 29,
+        "gold": 29,
+        "differences": 1
+      },
+      "history": {
+        "key": 18666,
+        "gold": 18666,
+        "differences": 0
+      },
+      "on hand": {
+        "key": 27,
+        "gold": 27,
+        "differences": 2
+      },
+      "gaps": {
+        "key": 675,
+        "gold": 675,
+        "differences": 36
+      },
+      "value": {
+        "key": 27,
+        "gold": 27,
+        "differences": 2
+      },
+      "low stock": {
+        "key": 10,
+        "gold": 12,
+        "differences": 2
+      },
+      "near expiry": {
+        "key": 0,
+        "gold": 0,
+        "differences": 0
+      }
+    },
+    "pharmacy_benchmark": {
+      "rows": {
+        "key": 12039,
+        "gold": 12039,
+        "differences": 0
+      },
+      "products": {
+        "key": 23,
+        "gold": 23,
+        "differences": 1
+      },
+      "history": {
+        "key": 11546,
+        "gold": 11546,
+        "differences": 0
+      },
+      "on hand": {
+        "key": 444,
+        "gold": 444,
+        "differences": 5
+      },
+      "gaps": {
+        "key": 347,
+        "gold": 350,
+        "differences": 3
+      },
+      "value": {
+        "key": 444,
+        "gold": 444,
+        "differences": 3
+      },
+      "low stock": {
+        "key": 2,
+        "gold": 2,
+        "differences": 0
+      },
+      "near expiry": {
+        "key": 0,
+        "gold": 3,
+        "differences": 3
+      }
+    }
+  },
+  "businesses": [
+    {
+      "business_id": "shop_benchmark",
+      "records": 18625,
+      "recovered": 18557,
+      "to_person": 0,
+      "wrong_loaded": 68,
+      "lost": 0,
+      "bad_rows": 181,
+      "bad_caught": 181,
+      "bad_caught_right_reason": 181,
+      "bad_let_in": 0,
+      "bad_dropped": 0,
+      "layout_rows": 637,
+      "layout_skipped": 637,
+      "layout_flagged": 0,
+      "layout_loaded": 0,
+      "loaded_not_in_key": 0,
+      "wrong_fields": {
+        "product": 68
+      },
+      "to_person_reasons": {},
+      "bad_reason_pairs": {
+        "invalid_date -> invalid_date": 48,
+        "missing_quantity -> missing_quantity": 40,
+        "unknown_unit -> unknown_unit": 33,
+        "unparseable_number -> unparseable_number": 31,
+        "unknown_item -> unknown_item": 26,
+        "unknown_item -> unit_factor_unconfirmed|unknown_item": 3
+      },
+      "examples": [
+        "Sales/Sales Book 2024.xls / JAN 2024 row 101: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / FEB 2024 row 119: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / MAR 2024 row 89: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / MAR 2024 row 262: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / MAR 2024 row 357: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / MAR 2024 row 524: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / APR 2024 row 194: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / APR 2024 row 520: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / MAY 2024 row 190: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / JUN 2024 row 377: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / JUN 2024 row 415: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / JUL 2024 row 49: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / JUL 2024 row 184: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / JUL 2024 row 219: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / JUL 2024 row 280: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / AUG 2024 row 241: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / AUG 2024 row 377: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / SEP 2024 row 444: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / SEP 2024 row 479: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / OCT 2024 row 480: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / OCT 2024 row 494: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / OCT 2024 row 576: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / DEC 2024 row 240: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / DEC 2024 row 393: loaded with wrong product",
+        "Sales/Sales Book 2024.xls / DEC 2024 row 531: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / January row 200: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / February row 39: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / February row 317: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / February row 525: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / February row 559: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / March row 16: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / March row 87: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / March row 189: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / March row 330: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / March row 596: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / March row 618: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / April row 345: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / April row 631: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / June row 134: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / June row 240: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / June row 313: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / June row 450: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / July row 46: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / July row 662: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / August row 181: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / August row 285: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / August row 466: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / October row 119: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / October row 128: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / October row 203: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / October row 468: loaded with wrong product",
+        "Sales/Sales 2025.xlsx / November row 249: loaded with wrong product",
+        "Purchases/purchases_2024_2025.csv /  row 198: loaded with wrong product",
+        "Purchases/purchases_2024_2025.csv /  row 372: loaded with wrong product",
+        "Store Book.xlsx / Transfers row 552: loaded with wrong product",
+        "Store Book.xlsx / Transfers row 642: loaded with wrong product",
+        "Store Book.xlsx / Transfers row 778: loaded with wrong product",
+        "Store Book.xlsx / Transfers row 922: loaded with wrong product",
+        "Store Book.xlsx / Transfers row 946: loaded with wrong product",
+        "Store Book.xlsx / Transfers row 1525: loaded with wrong product",
+        "Store Book.xlsx / Transfers row 1582: loaded with wrong product",
+        "Stock Count/Stock Count - Jul 2024.docx / table1 row 27: loaded with wrong product",
+        "Stock Count/Stock Count - Sep 2024.docx / table1 row 54: loaded with wrong product",
+        "Stock Count/Stock Count - Oct 2024.docx / table1 row 43: loaded with wrong product",
+        "Stock Count/Stock Count - Jan 2025.docx / table1 row 54: loaded with wrong product",
+        "Stock Count/Stock Count - Mar 2025.docx / table1 row 43: loaded with wrong product",
+        "Price List.xlsx / Prices row 47: loaded with wrong product",
+        "Price List.xlsx / Prices row 61: loaded with wrong product"
+      ],
+      "rows": 19443,
+      "wrong": 68
+    },
+    {
+      "business_id": "pharmacy_benchmark",
+      "records": 12039,
+      "recovered": 12032,
+      "to_person": 0,
+      "wrong_loaded": 7,
+      "lost": 0,
+      "bad_rows": 66,
+      "bad_caught": 66,
+      "bad_caught_right_reason": 66,
+      "bad_let_in": 0,
+      "bad_dropped": 0,
+      "layout_rows": 195,
+      "layout_skipped": 195,
+      "layout_flagged": 0,
+      "layout_loaded": 0,
+      "loaded_not_in_key": 0,
+      "wrong_fields": {
+        "product": 7
+      },
+      "to_person_reasons": {},
+      "bad_reason_pairs": {
+        "unknown_item -> unknown_item": 61,
+        "unknown_item -> unit_factor_unconfirmed|unknown_item": 4,
+        "invalid_date -> invalid_date": 1
+      },
+      "examples": [
+        "Goods Received/GRN Report 2024.pdf / page9 row 5: loaded with wrong product",
+        "Goods Received/GRN Report 2025.pdf / page4 row 10: loaded with wrong product",
+        "Stock Taking/Stock Take Q2 2024.xlsx / Stock Take row 6: loaded with wrong product",
+        "Stock Taking/Stock Take Q1 2025.xlsx / Stock Take row 6: loaded with wrong product",
+        "Stock Taking/Stock Take Q4 2025.xlsx / Stock Take row 6: loaded with wrong product",
+        "Expired and Damaged Log.docx / table1 row 16: loaded with wrong product",
+        "price_changes.csv /  row 78: loaded with wrong product"
+      ],
+      "rows": 12300,
+      "wrong": 7
+    }
+  ]
+}

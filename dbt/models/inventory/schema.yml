@@ -1,0 +1,166 @@
+version: 2
+
+models:
+  - name: stg_location_alias
+    data_tests:
+      - unique_combination: {arguments: {columns: [business_id, written_norm]}}
+
+  - name: stg_stock_movement
+    columns:
+      - name: movement_id
+        data_tests: [unique, not_null]
+  - name: stg_stock_count
+    columns:
+      - name: count_id
+        data_tests: [unique, not_null]
+  - name: stg_price_history
+    columns:
+      - name: price_id
+        data_tests: [unique, not_null]
+
+  - name: dim_product
+    description: One row per product the engine matched (silver.product).
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+    data_tests:
+      - unique_combination: {arguments: {columns: [business_id, variant_id]}}
+
+  - name: dim_location
+    columns:
+      - name: location_key
+        data_tests: [unique, not_null]
+
+  - name: dim_batch
+    description: One row per batch number of a product (pharmacy). The shop has none.
+    columns:
+      - name: batch_key
+        data_tests: [unique, not_null]
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+
+  - name: fct_stock_movement
+    description: Movement history, one row per clean movement row.
+    columns:
+      - name: movement_id
+        data_tests: [unique, not_null]
+      - name: business_id
+        data_tests: [not_null]
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: batch_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_batch'), field: batch_key}}
+      - name: location_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_location'), field: location_key}}
+      - name: movement_date
+        data_tests: [not_null]
+      - name: movement_type
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [purchase, sale, adjustment, waste, transfer]}}
+      - name: leg
+        data_tests:
+          - accepted_values: {arguments: {values: [out, in]}}
+      - name: qty_base_unit
+        data_tests: [not_null]
+
+  - name: fct_stock_count
+    columns:
+      - name: count_id
+        data_tests: [unique, not_null]
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: batch_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_batch'), field: batch_key}}
+      - name: location_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_location'), field: location_key}}
+      - name: count_date
+        data_tests: [not_null]
+      - name: qty_base_unit
+        data_tests: [not_null]
+
+  - name: int_as_of
+    columns:
+      - name: business_id
+        data_tests: [unique, not_null]
+
+  - name: stock_on_hand
+    description: Last physical count + movements since. Calculated, never typed in.
+    data_tests:
+      - unique_combination: {arguments: {columns: [business_id, product_key, batch_no]}}
+    columns:
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: batch_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_batch'), field: batch_key}}
+      - name: calculated_qty
+        data_tests: [not_null]
+      - name: basis
+        data_tests:
+          - accepted_values: {arguments: {values: [count_plus_movements, movements_only]}}
+
+  - name: stock_value
+    data_tests:
+      - unique_combination: {arguments: {columns: [business_id, product_key, batch_no]}}
+    columns:
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: cost_basis
+        data_tests:
+          - accepted_values: {arguments: {values: [price_list, last_purchase, no_cost]}}
+
+  - name: low_stock
+    data_tests:
+      - unique_combination: {arguments: {columns: [business_id, product_key]}}
+    columns:
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: [out_of_stock, low]}}
+
+  - name: items_near_expiry
+    data_tests:
+      - unique_combination: {arguments: {columns: [business_id, batch_key]}}
+    columns:
+      - name: batch_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_batch'), field: batch_key}}
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: [expired, near_expiry]}}
+
+  - name: count_gaps
+    description: Counted vs calculated for every count. Every gap is shown.
+    data_tests:
+      - unique_combination: {arguments: {columns: [business_id, product_key, batch_no, count_date]}}
+    columns:
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: batch_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_batch'), field: batch_key}}
+      - name: gap_status
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [first_count, matched, short, over, not_counted]}}

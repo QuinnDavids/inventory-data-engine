@@ -1,0 +1,15 @@
+uspire:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('USPIRE_DATA_DIR', env_var('USERPROFILE', env_var('HOME', '.')) ~ '/uspire-engine-data') }}/warehouse/engine.duckdb"
+      schema: gold
+      threads: 1
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', '') }}"
+      dataset: "{{ env_var('BQ_GOLD_DATASET', 'uspire_gold') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4

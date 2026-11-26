@@ -1,0 +1,143 @@
+name: uspire
+
+x-airflow-common: &airflow-common
+  build: .
+  image: uspire-engine:local
+  user: "${AIRFLOW_UID:-50000}:0"
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-}
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET:-local-only-jwt-secret-change-me-before-sharing-this-machine}
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    USPIRE_DATA_DIR: /data
+    USPIRE_OUTPUT_DIR: /data/output
+    UE_ALERT_WEBHOOK_URL: ${UE_ALERT_WEBHOOK_URL:-}
+  volumes:
+    - ./dags:/opt/airflow/dags:ro
+    - airflow-logs:/opt/airflow/logs
+    - engine-data:/data
+    - ./output/docker:/data/output
+    # review questions and flagged rows, where Excel can open them: output/docker/review/<business>/
+    - ./output/docker/review:/data/review
+    # the business list, live: a business added with `engine add-business` needs no rebuild
+    - ./config:/opt/engine/config:ro
+    # your own files: put a business's folder in uspire-engine-data/sources/inbox on this laptop
+    - ${USERPROFILE:-.}/uspire-engine-data/sources/inbox:/data/sources/inbox:ro
+  depends_on: &airflow-depends
+    postgres:
+      condition: service_healthy
+    seed:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  seed:
+    <<: *airflow-common
+    entrypoint: ["/bin/bash", "/opt/engine/docker/seed.sh"]
+    volumes:
+      - engine-data:/data
+      - ./output/docker:/data/output
+      - ./docker:/opt/engine/docker:ro
+    depends_on: {}
+    restart: "no"
+
+  airflow-init:
+    <<: *airflow-common
+    command: version
+    user: "0:0"
+    environment:
+      <<: *airflow-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_ADMIN_USER:-airflow}
+      _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-airflow}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  airflow-apiserver:
+    <<: *airflow-common
+    command: api-server
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 8
+      start_period: 30s
+    depends_on:
+      <<: *airflow-depends
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type SchedulerJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      <<: *airflow-depends
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  airflow-dag-processor:
+    <<: *airflow-common
+    command: dag-processor
+    healthcheck:
+      test: ["CMD-SHELL", 'airflow jobs check --job-type DagProcessorJob --hostname "$${HOSTNAME}"']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      <<: *airflow-depends
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  kickoff:
+    <<: *airflow-common
+    entrypoint: ["/bin/bash", "/opt/engine/docker/kickoff.sh"]
+    volumes:
+      - ./docker:/opt/engine/docker:ro
+      - ./dags:/opt/airflow/dags:ro
+    depends_on:
+      airflow-scheduler:
+        condition: service_healthy
+      airflow-dag-processor:
+        condition: service_healthy
+      airflow-apiserver:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  postgres-data:
+  airflow-logs:
+  engine-data:

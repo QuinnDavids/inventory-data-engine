@@ -1,0 +1,197 @@
+{
+  "scored_at": "2026-11-26T13:23:51+00:00",
+  "engine_commit": "644efa6",
+  "total": {
+    "records": 30650,
+    "recovered": 30646,
+    "to_person": 0,
+    "wrong": 4
+  },
+  "products": {
+    "shop_benchmark3": {
+      "rows": "18591",
+      "rows_matched": "18591",
+      "rows_review": "0",
+      "rows_unlisted": "0",
+      "row_precision": "1.0000 (18591/18591)",
+      "row_recall": "1.0000 (18591/18591)",
+      "spelling_precision": "1.0000 (335/335)",
+      "spelling_recall": "1.0000 (335/335)",
+      "pair_precision": "1.0000 (2103/2103)",
+      "pair_recall": "1.0000 (2103/2103)",
+      "merges": [],
+      "splits": []
+    },
+    "pharmacy_benchmark3": {
+      "rows": "12059",
+      "rows_matched": "12059",
+      "rows_review": "0",
+      "rows_unlisted": "0",
+      "row_precision": "1.0000 (12059/12059)",
+      "row_recall": "1.0000 (12059/12059)",
+      "spelling_precision": "1.0000 (146/146)",
+      "spelling_recall": "1.0000 (146/146)",
+      "pair_precision": "1.0000 (452/452)",
+      "pair_recall": "0.9805 (452/461)",
+      "merges": [],
+      "splits": [
+        "Artemether/Lumefantrine 80/480mg: 480mg Artemether/Lumefantrine 80/, Artemether/Lumefantrine 80/480mg",
+        "Artemether/Lumefantrine 20/120mg: 120mg Artemether/Lumefantrine 20/, Artemether/Lumefantrine 20/120mg"
+      ]
+    }
+  },
+  "gold": {
+    "shop_benchmark3": {
+      "rows": {
+        "key": 20155,
+        "gold": 20155,
+        "differences": 0
+      },
+      "products": {
+        "key": 27,
+        "gold": 27,
+        "differences": 0
+      },
+      "history": {
+        "key": 18617,
+        "gold": 18617,
+        "differences": 0
+      },
+      "on hand": {
+        "key": 27,
+        "gold": 27,
+        "differences": 0
+      },
+      "gaps": {
+        "key": 675,
+        "gold": 675,
+        "differences": 0
+      },
+      "value": {
+        "key": 27,
+        "gold": 27,
+        "differences": 0
+      },
+      "low stock": {
+        "key": 5,
+        "gold": 5,
+        "differences": 0
+      },
+      "near expiry": {
+        "key": 0,
+        "gold": 0,
+        "differences": 0
+      }
+    },
+    "pharmacy_benchmark3": {
+      "rows": {
+        "key": 12059,
+        "gold": 12059,
+        "differences": 0
+      },
+      "products": {
+        "key": 23,
+        "gold": 23,
+        "differences": 1
+      },
+      "history": {
+        "key": 11558,
+        "gold": 11558,
+        "differences": 0
+      },
+      "on hand": {
+        "key": 441,
+        "gold": 441,
+        "differences": 1
+      },
+      "gaps": {
+        "key": 355,
+        "gold": 355,
+        "differences": 0
+      },
+      "value": {
+        "key": 441,
+        "gold": 441,
+        "differences": 1
+      },
+      "low stock": {
+        "key": 1,
+        "gold": 1,
+        "differences": 0
+      },
+      "near expiry": {
+        "key": 0,
+        "gold": 0,
+        "differences": 0
+      }
+    }
+  },
+  "businesses": [
+    {
+      "business_id": "shop_benchmark3",
+      "records": 18591,
+      "recovered": 18591,
+      "to_person": 0,
+      "wrong_loaded": 0,
+      "lost": 0,
+      "bad_rows": 211,
+      "bad_caught": 211,
+      "bad_caught_right_reason": 211,
+      "bad_let_in": 0,
+      "bad_dropped": 0,
+      "layout_rows": 680,
+      "layout_skipped": 680,
+      "layout_flagged": 0,
+      "layout_loaded": 0,
+      "loaded_not_in_key": 0,
+      "wrong_fields": {},
+      "to_person_reasons": {},
+      "bad_reason_pairs": {
+        "invalid_date -> invalid_date": 49,
+        "unknown_unit -> unknown_unit": 47,
+        "unparseable_number -> unparseable_number": 39,
+        "missing_quantity -> missing_quantity": 39,
+        "unknown_item -> unknown_item": 24,
+        "unknown_item -> unit_factor_unconfirmed|unknown_item": 13
+      },
+      "examples": [],
+      "rows": 19482,
+      "wrong": 0
+    },
+    {
+      "business_id": "pharmacy_benchmark3",
+      "records": 12059,
+      "recovered": 12055,
+      "to_person": 0,
+      "wrong_loaded": 4,
+      "lost": 0,
+      "bad_rows": 82,
+      "bad_caught": 82,
+      "bad_caught_right_reason": 82,
+      "bad_let_in": 0,
+      "bad_dropped": 0,
+      "layout_rows": 190,
+      "layout_skipped": 190,
+      "layout_flagged": 0,
+      "layout_loaded": 0,
+      "loaded_not_in_key": 0,
+      "wrong_fields": {
+        "product": 4
+      },
+      "to_person_reasons": {},
+      "bad_reason_pairs": {
+        "unknown_item -> unknown_item": 75,
+        "missing_quantity -> missing_quantity": 4,
+        "invalid_date -> invalid_date": 3
+      },
+      "examples": [
+        "Goods Received/GRN Report 2024.pdf / page5 row 2: loaded with wrong product",
+        "Goods Received/GRN Report 2025.pdf / page8 row 7: loaded with wrong product",
+        "Stock Taking/Stock Take Q1 2024.xlsx / Stock Take row 5: loaded with wrong product",
+        "price_changes.csv /  row 51: loaded with wrong product"
+      ],
+      "rows": 12331,
+      "wrong": 4
+    }
+  ]
+}

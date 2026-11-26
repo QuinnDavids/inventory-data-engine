@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: clean
+    description: Rows that passed every check. Gold reads only these, never silver rows that carry issues.
+    schema: "{{ 'clean' if target.type == 'duckdb' else env_var('BQ_CLEAN_DATASET', 'uspire_clean') }}"
+    tables:
+      - name: stock_movement
+      - name: stock_count
+      - name: price_history
+  - name: silver
+    schema: "{{ 'silver' if target.type == 'duckdb' else env_var('BQ_CLEAN_DATASET', 'uspire_clean') }}"
+    tables:
+      - name: product
